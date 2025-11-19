@@ -1,0 +1,151 @@
+## Classes ##
+
+Creature:Class {
+    abstract = True;
+}
+Hero:Class {
+    # There is exactly one Hero
+    lower_cardinality = 1;
+    upper_cardinality = 1;
+}
+HeroInh: Inheritance (Hero -> Creature)
+Monster:Class
+MonsterInh: Inheritance (Monster -> Creature)
+
+Tile:Class {
+    abstract = True;
+}
+StandardTile:Class
+standardTileInh:Inheritance (StandardTile -> Tile)
+Trap:Class
+trapInh:Inheritance (Trap -> Tile)
+Door:Class
+doorInh:Inheritance (Door -> Tile)
+Obstacle:Class
+obstacleInh:Inheritance (Obstacle -> Tile)
+
+World:Class {
+    # There is exactly one World
+    lower_cardinality = 1;
+    upper_cardinality = 1;
+    # All objectives together have at most 100 points
+    constraint = ```
+        sum(get_value(get_slot(obj[1], "points")) for obj in get_all_instances("Objective")) <= 100
+    ```;
+}
+
+Level:Class {
+    # chatgpt workaround this didn't work with the library, "this" was undefined??
+    # sum(
+    #    get_target(get_outgoing(m, "locatedOn")[0]) in
+    #    {get_target(t) for t in get_outgoing(this, "hasTile")}
+    #    for (_, m) in get_all_instances("Monster")
+    # ) <= 1
+
+    # Each level can have at most one Monster on its Tiles
+    constraint = ```
+        (lambda t:
+            sum(get_target(get_outgoing(m, "locatedOn")[0]) in t
+                for (_, m) in get_all_instances("Monster")) <= 1
+        )({get_target(x) for x in get_outgoing(this, "hasTile")})
+    ```;
+}
+
+Item: Class {
+    abstract = True;
+}
+Key:Class
+keyInh:Inheritance (Key -> Item)
+Objective:Class
+objectiveInh:Inheritance (Objective -> Item)
+
+## Attributes ##
+
+Creature_lives:AttributeLink (Creature -> Integer) {
+    # Every CREATURE has a non-neg number of lives
+    # Integer is non-neg
+    name = "lives";
+    optional = False;
+}
+
+Objective_points:AttributeLink (Objective -> Integer) {
+    # Every Objective has a positive number of points at most 100
+    name = "points";
+    optional = False;
+    constraint = ```
+        points = get_value(get_target(this));
+        points > 0 and points <= 100
+    ```;
+}
+
+locatedOn:Association (Creature -> Tile) {
+    # A CREATURE must be on a Tile
+    target_lower_cardinality = 1;
+    constraint = ```
+        # no creature can stand on an Obstacle
+        tile = get_target(this);
+        get_type_name(tile) != "Obstacle"
+    ```;
+}
+
+hasLevel:Association (World -> Level) {
+    # A World has one or more Levels
+    target_lower_cardinality = 1;
+}
+
+Level_name:AttributeLink (Level -> String) {
+    # Every Level has a name
+    name = "name";
+    optional = False;
+}
+
+hasTile:Association (Level -> Tile) {
+    # A Level has one or more Tiles, and each Tile is in exactly one Level
+    target_lower_cardinality = 1;
+    source_lower_cardinality = 1;
+    source_upper_cardinality = 1;
+}
+
+adjacentTo:Association (Tile -> Tile) {
+    target_lower_cardinality = 0;
+    target_upper_cardinality = 4;
+    constraint = ```
+        tile_in = get_source(this);
+        tile_out = get_target(this);
+        level_in = get_source(get_incoming(tile_in, "hasTile")[0]);
+        level_out = get_source(get_incoming(tile_out, "hasTile")[0]);
+        level_in == level_out
+    ```;
+}
+
+adjacentTo_direction: AttributeLink (adjacentTo -> String) {
+    name = "direction";
+    optional = False;
+}
+
+isOn:Association (Item -> StandardTile) {
+    target_lower_cardinality = 0;
+    target_upper_cardinality = 1;
+}
+
+hasA:Association (Door -> Key) {
+    target_lower_cardinality = 1;
+    target_upper_cardinality = 1;
+    source_lower_cardinality = 1;
+    source_upper_cardinality = 1;
+}
+
+isConnectedTo:Association (Door -> Door) {
+    target_lower_cardinality = 1;
+    target_upper_cardinality = 1;
+    source_lower_cardinality = 1;
+    source_upper_cardinality = 1;
+    # must be connected to the different level
+    constraint = ```
+        door_in = get_source(this);
+        door_out = get_target(this);
+        level_in = get_source(get_incoming(door_in, "hasTile")[0]);
+        level_out = get_source(get_incoming(door_out, "hasTile")[0]);
+        level_in != level_out
+    ```;
+}

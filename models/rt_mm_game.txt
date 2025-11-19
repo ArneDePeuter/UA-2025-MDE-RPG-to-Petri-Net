@@ -1,0 +1,56 @@
+### CLASSES ####
+
+Clock:Class {
+    # There is exactly one Clock
+    lower_cardinality = 1;
+    upper_cardinality = 1;
+}
+
+State:Class {
+    abstract = True;
+}
+WorldState:Class
+worldStateInh:Inheritance (WorldState -> State)
+CreatureState:Class
+creatureStateInh:Inheritance (CreatureState -> State)
+
+### ATTRIBUTES ####
+
+Clock_time:AttributeLink (Clock -> Integer) {
+    name = "time";
+    optional = False;
+}
+
+worldStateBelongsTo:Association (WorldState -> World) {
+    target_lower_cardinality = 1;
+    target_upper_cardinality = 1;
+}
+
+WorldState_collected_points:AttributeLink (WorldState -> Integer) {
+    name = "collected_points";
+    optional = False;
+}
+
+WorldState_trap_applied:AttributeLink (WorldState -> Boolean) {
+    name = "trap_applied";
+    optional = False;
+}
+
+WorldState_fought:AttributeLink (WorldState -> Boolean) {
+    name = "fought";
+    optional = False;
+}
+
+CreatureState_moved:AttributeLink (CreatureState -> Boolean) {
+    name = "moved";
+    optional = False;
+}
+
+creatureStateBelongsTo:Association (CreatureState -> Creature) {
+    target_lower_cardinality = 1;
+    target_upper_cardinality = 1;
+}
+
+collectedItem:Association (Hero -> Item) {
+    target_lower_cardinality = 0;
+}
