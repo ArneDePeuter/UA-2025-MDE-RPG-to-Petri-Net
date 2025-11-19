@@ -1,0 +1,189 @@
+# Auto generated topified runtime Meta-Model, merged RPG and Petri Nets
+State:Class {
+    abstract = True;
+}
+WorldState:Class
+PNPlace:Class
+Trap:Class
+Objective:Class
+Obstacle:Class
+Top:Class {
+    abstract = True;
+}
+Hero:Class {
+    upper_cardinality = 1;
+    lower_cardinality = 1;
+}
+Key:Class
+PNTransition:Class
+Level:Class {
+    constraint = ```
+        (lambda t:
+            sum(get_target(get_outgoing(m, "locatedOn")[0]) in t
+                for (_, m) in get_all_instances("Monster")) <= 1
+        )({get_target(x) for x in get_outgoing(this, "hasTile")})
+    ```;
+}
+Clock:Class {
+    lower_cardinality = 1;
+    upper_cardinality = 1;
+}
+PNConnectable:Class {
+    abstract = True;
+}
+World:Class {
+    lower_cardinality = 1;
+    upper_cardinality = 1;
+    constraint = `sum(get_value(get_slot(obj[1], "points")) for obj in get_all_instances("Objective")) <= 100`;
+}
+Monster:Class
+Item:Class {
+    abstract = True;
+}
+Creature:Class {
+    abstract = True;
+}
+CreatureState:Class
+Door:Class
+StandardTile:Class
+PNPlaceState:Class
+Tile:Class {
+    abstract = True;
+}
+pn_of:Association (PNPlaceState -> PNPlace) {
+    source_lower_cardinality = 1;
+    source_upper_cardinality = 1;
+    target_lower_cardinality = 1;
+    target_upper_cardinality = 1;
+}
+generic_link:Association (Top -> Top)
+collectedItem:Association (Hero -> Item) {
+    target_lower_cardinality = 0;
+}
+worldStateBelongsTo:Association (WorldState -> World) {
+    target_lower_cardinality = 1;
+    target_upper_cardinality = 1;
+}
+adjacentTo:Association (Tile -> Tile) {
+    target_upper_cardinality = 4;
+    constraint = ```
+        tile_in = get_source(this);
+        tile_out = get_target(this);
+        level_in = get_source(get_incoming(tile_in, "hasTile")[0]);
+        level_out = get_source(get_incoming(tile_out, "hasTile")[0]);
+        level_in == level_out
+    ```;
+    target_lower_cardinality = 0;
+}
+hasTile:Association (Level -> Tile) {
+    target_lower_cardinality = 1;
+    source_lower_cardinality = 1;
+    source_upper_cardinality = 1;
+}
+isConnectedTo:Association (Door -> Door) {
+    target_lower_cardinality = 1;
+    source_upper_cardinality = 1;
+    target_upper_cardinality = 1;
+    source_lower_cardinality = 1;
+    constraint = ```
+        door_in = get_source(this);
+        door_out = get_target(this);
+        level_in = get_source(get_incoming(door_in, "hasTile")[0]);
+        level_out = get_source(get_incoming(door_out, "hasTile")[0]);
+        level_in != level_out
+    ```;
+}
+isOn:Association (Item -> StandardTile) {
+    target_lower_cardinality = 0;
+    target_upper_cardinality = 1;
+}
+locatedOn:Association (Creature -> Tile) {
+    constraint = ```
+        # no creature can stand on an Obstacle
+        tile = get_target(this);
+        get_type_name(tile) != "Obstacle"
+    ```;
+    target_lower_cardinality = 1;
+}
+creatureStateBelongsTo:Association (CreatureState -> Creature) {
+    target_upper_cardinality = 1;
+    target_lower_cardinality = 1;
+}
+hasLevel:Association (World -> Level) {
+    target_lower_cardinality = 1;
+}
+hasA:Association (Door -> Key) {
+    source_upper_cardinality = 1;
+    target_lower_cardinality = 1;
+    target_upper_cardinality = 1;
+    source_lower_cardinality = 1;
+}
+arc:Association (PNConnectable -> PNConnectable)
+inh_arc:Association (PNPlace -> PNTransition)
+:Inheritance (Tile -> Top)
+:Inheritance (PNConnectable -> Top)
+:Inheritance (Item -> Top)
+:Inheritance (World -> Top)
+MonsterInh:Inheritance (Monster -> Creature)
+worldStateInh:Inheritance (WorldState -> State)
+objectiveInh:Inheritance (Objective -> Item)
+:Inheritance (State -> Top)
+:Inheritance (Clock -> Top)
+keyInh:Inheritance (Key -> Item)
+:Inheritance (Creature -> Top)
+:Inheritance (PNTransition -> PNConnectable)
+creatureStateInh:Inheritance (CreatureState -> State)
+:Inheritance (PNPlaceState -> Top)
+trapInh:Inheritance (Trap -> Tile)
+:Inheritance (PNPlace -> PNConnectable)
+:Inheritance (generic_link -> Top)
+standardTileInh:Inheritance (StandardTile -> Tile)
+obstacleInh:Inheritance (Obstacle -> Tile)
+:Inheritance (Level -> Top)
+HeroInh:Inheritance (Hero -> Creature)
+doorInh:Inheritance (Door -> Tile)
+CreatureState_moved:AttributeLink (CreatureState -> Boolean) {
+    name = "moved";
+    optional = False;
+}
+Objective_points:AttributeLink (Objective -> Integer) {
+    name = "points";
+    optional = False;
+    constraint = ```
+        points = get_value(get_target(this));
+        points > 0 and points <= 100
+    ```;
+}
+WorldState_trap_applied:AttributeLink (WorldState -> Boolean) {
+    optional = False;
+    name = "trap_applied";
+}
+adjacentTo_direction:AttributeLink (adjacentTo -> String) {
+    name = "direction";
+    optional = False;
+}
+WorldState_fought:AttributeLink (WorldState -> Boolean) {
+    name = "fought";
+    optional = False;
+}
+Clock_time:AttributeLink (Clock -> Integer) {
+    name = "time";
+    optional = False;
+}
+PNPlaceState_numTokens:AttributeLink (PNPlaceState -> Integer) {
+    name = "numTokens";
+    optional = False;
+    constraint = `"numTokens cannot be negative" if get_value(get_target(this)) < 0 else None`;
+}
+WorldState_collected_points:AttributeLink (WorldState -> Integer) {
+    optional = False;
+    name = "collected_points";
+}
+Level_name:AttributeLink (Level -> String) {
+    name = "name";
+    optional = False;
+}
+Creature_lives:AttributeLink (Creature -> Integer) {
+    name = "lives";
+    optional = False;
+}
