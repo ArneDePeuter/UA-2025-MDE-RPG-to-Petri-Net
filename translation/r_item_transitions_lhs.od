@@ -1,0 +1,25 @@
+toTile:RAM_Tile
+item:RAM_Item
+itemIsOnToTile:RAM_isOn(item -> toTile)
+
+placeFrom:RAM_PNPlace{
+    condition = `get_name(this).startswith("hero_")`;
+}
+
+placeTo:RAM_PNPlace{
+    condition = `get_name(this).startswith("hero_")`;
+}
+toTileGLink:RAM_generic_link(toTile -> placeTo)
+
+transition:RAM_PNTransition
+fromArc:RAM_arc(placeFrom -> transition)
+toArc:RAM_arc(transition -> placeTo)
+
+itemPlace:RAM_PNPlace{
+    condition = `not get_name(this).endswith("_collected")`;
+}
+collectedPlace:RAM_PNPlace{
+    condition = `get_name(this).endswith("_collected")`;
+}
+itemGLink:RAM_generic_link(item -> itemPlace)
+itemCollectedGLink:RAM_generic_link(item -> collectedPlace)

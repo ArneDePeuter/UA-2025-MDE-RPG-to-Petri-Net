@@ -1,0 +1,27 @@
+toTile:RAM_Tile
+item:RAM_Item
+itemIsOnToTile:RAM_isOn(item -> toTile)
+
+placeFrom:RAM_PNPlace
+
+placeTo:RAM_PNPlace
+toTileGLink:RAM_generic_link(toTile -> placeTo)
+
+transition:RAM_PNTransition
+fromArc:RAM_arc(placeFrom -> transition)
+toArc:RAM_arc(transition -> placeTo)
+
+itemPlace:RAM_PNPlace
+collectedPlace:RAM_PNPlace
+itemGLink:RAM_generic_link(item -> itemPlace)
+itemCollectedGLink:RAM_generic_link(item -> collectedPlace)
+
+transitionCollect:RAM_PNTransition{
+    name = `get_name(matched("transition")) + "_and_collect_item"`;
+}
+fromArcCollect:RAM_arc(placeFrom -> transitionCollect)
+toArcCollect:RAM_arc(transitionCollect -> placeTo)
+
+consArc:RAM_arc(itemPlace -> transitionCollect)
+prodArc:RAM_arc(transitionCollect -> collectedPlace)
+inhArc:RAM_inh_arc(itemPlace -> transition)

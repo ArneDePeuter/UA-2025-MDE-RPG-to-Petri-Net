@@ -1,0 +1,413 @@
+
+Obj1:Objective {
+    points = 50;
+}
+KeyB:Key
+KeyA:Key
+heroState:CreatureState {
+    moved = False;
+}
+monsterState:CreatureState {
+    moved = False;
+}
+L1_DoorA:Door
+L2_DoorA:Door
+level2:Level {
+    name = "Advanced";
+}
+level1:Level {
+    name = "Tutorial";
+}
+monster:Monster {
+    lives = 1;
+}
+L1_Rock:Obstacle
+L2_Rock:Obstacle
+hero:Hero {
+    lives = 3;
+}
+hero_L1_Start_to_hero_L1_Corridor_and_collect_item:PNTransition
+hero_L1_Start_to_hero_L1_Corridor:PNTransition
+monster_L2_Goal_to_monster_L2_Corridor:PNTransition
+monster_L2_Trap_to_monster_L2_Corridor:PNTransition
+monster_L1_Corridor_to_monster_L1_Start:PNTransition
+hero_L1_DoorA_to_hero_L1_Goal:PNTransition
+hero_L1_Trap_to_hero_L1_Corridor:PNTransition
+monster_L1_Goal_to_monster_L1_DoorA:PNTransition
+monster_L2_Corridor_to_monster_L2_Start:PNTransition
+monster_L1_Corridor_to_monster_L1_DoorA:PNTransition
+hero_L2_Corridor_to_hero_L2_Goal:PNTransition
+monster_L1_Corridor_to_monster_L1_Trap:PNTransition
+monster_L2_Corridor_to_monster_L2_DoorA:PNTransition
+hero_L1_Corridor_to_hero_L1_Trap:PNTransition
+monster_L2_Corridor_to_monster_L2_Goal:PNTransition
+hero_L1_Goal_to_hero_L1_DoorA:PNTransition
+hero_L2_Corridor_to_hero_L2_Start:PNTransition
+hero_L1_DoorA_to_hero_L1_Corridor_and_collect_item:PNTransition
+monster_L2_Start_to_monster_L2_Corridor:PNTransition
+hero_L2_Corridor_to_hero_L2_Trap:PNTransition
+hero_L2_Trap_to_hero_L2_Corridor:PNTransition
+hero_L2_Corridor_to_hero_L2_Goal_and_collect_item:PNTransition
+monster_L2_Corridor_to_monster_L2_Trap:PNTransition
+hero_L2_Start_to_hero_L2_Corridor:PNTransition
+monster_L1_DoorA_to_monster_L1_Goal:PNTransition
+hero_L1_DoorA_to_hero_L1_Goal_and_collect_item:PNTransition
+hero_L1_Corridor_to_hero_L1_DoorA:PNTransition
+monster_L1_DoorA_to_monster_L1_Corridor:PNTransition
+hero_L2_Goal_to_hero_L2_Corridor:PNTransition
+hero_L1_DoorA_to_hero_L1_Corridor:PNTransition
+hero_L2_DoorA_to_hero_L2_Corridor:PNTransition
+monster_L1_Trap_to_monster_L1_Corridor:PNTransition
+hero_L2_Corridor_to_hero_L2_DoorA:PNTransition
+monster_L1_Start_to_monster_L1_Corridor:PNTransition
+hero_L1_Corridor_to_hero_L1_Start:PNTransition
+hero_L1_Trap_to_hero_L1_Corridor_and_collect_item:PNTransition
+monster_L2_DoorA_to_monster_L2_Corridor:PNTransition
+L2_Trap:Trap
+L1_Trap:Trap
+itemPlaceState0:PNPlaceState {
+    numTokens = 1;
+}
+heroPlaceState8:PNPlaceState {
+    numTokens = 0;
+}
+itemPlaceState1:PNPlaceState {
+    numTokens = 1;
+}
+heroPlaceState0:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState5:PNPlaceState {
+    numTokens = 0;
+}
+itemPlaceState:PNPlaceState {
+    numTokens = 1;
+}
+monsterPlaceState4:PNPlaceState {
+    numTokens = 0;
+}
+collectedPlaceState:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState3:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState5:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState2:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState4:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState7:PNPlaceState {
+    numTokens = 0;
+}
+livesPlaceState:PNPlaceState {
+    numTokens = 3;
+}
+heroPlaceState:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState2:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState6:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState:PNPlaceState {
+    numTokens = 1;
+}
+monsterPlaceState7:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState0:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState1:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState6:PNPlaceState {
+    numTokens = 0;
+}
+collectedPlaceState0:PNPlaceState {
+    numTokens = 0;
+}
+livesPlaceState0:PNPlaceState {
+    numTokens = 1;
+}
+heroPlaceState1:PNPlaceState {
+    numTokens = 1;
+}
+monsterPlaceState8:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState3:PNPlaceState {
+    numTokens = 0;
+}
+collectedPlaceState1:PNPlaceState {
+    numTokens = 0;
+}
+monster_L1_Goal:PNPlace
+monster_L2_Goal:PNPlace
+monster_L2_Trap:PNPlace
+hero_L1_Corridor:PNPlace
+hero_L1_Goal:PNPlace
+monster_L1_Trap:PNPlace
+monster_L2_DoorA:PNPlace
+hero_L2_Trap:PNPlace
+KeyA0:PNPlace
+Obj1_collected:PNPlace
+Obj10:PNPlace
+monster_L1_Start:PNPlace
+hero_L2_DoorA:PNPlace
+KeyB0:PNPlace
+monster_L1_Corridor:PNPlace
+hero_L1_DoorA:PNPlace
+hero_L2_Start:PNPlace
+KeyA_collected:PNPlace
+hero_L1_Trap:PNPlace
+hero_L2_Corridor:PNPlace
+monster_L1_DoorA:PNPlace
+hero_L2_Goal:PNPlace
+KeyB_collected:PNPlace
+hero_lives0:PNPlace
+hero_L1_Start:PNPlace
+monster_L2_Start:PNPlace
+monster_lives0:PNPlace
+monster_L2_Corridor:PNPlace
+worldState:WorldState {
+    trap_applied = False;
+    collected_points = 0;
+    fought = False;
+}
+L2_Start:StandardTile
+L1_Corridor:StandardTile
+L1_Start:StandardTile
+L2_Corridor:StandardTile
+L2_Goal:StandardTile
+L1_Goal:StandardTile
+clock:Clock {
+    time = 0;
+}
+world:World
+conn_l1_da_db:isConnectedTo (L1_DoorA -> L2_DoorA)
+conn_l1_db_da:isConnectedTo (L2_DoorA -> L1_DoorA)
+hasTile_l2_corr:hasTile (level2 -> L2_Corridor)
+hasTile_l1_goal:hasTile (level1 -> L1_Goal)
+hasTile_l2_da:hasTile (level2 -> L2_DoorA)
+hasTile_l2_rock:hasTile (level2 -> L2_Rock)
+hasTile_l1_trap:hasTile (level1 -> L1_Trap)
+hasTile_l2_start:hasTile (level2 -> L2_Start)
+hasTile_l1_start:hasTile (level1 -> L1_Start)
+hasTile_l1_rock:hasTile (level1 -> L1_Rock)
+hasTile_l1_corr:hasTile (level1 -> L1_Corridor)
+hasTile_l2_goal:hasTile (level2 -> L2_Goal)
+hasTile_l1_da:hasTile (level1 -> L1_DoorA)
+hasTile_l2_trap:hasTile (level2 -> L2_Trap)
+:pn_of (monsterPlaceState6 -> monster_L1_Trap)
+:pn_of (monsterPlaceState5 -> monster_L2_Corridor)
+itemPlaceStateOfitemPlace:pn_of (itemPlaceState -> KeyB0)
+:pn_of (heroPlaceState0 -> hero_L1_DoorA)
+:pn_of (heroPlaceState1 -> hero_L1_Start)
+:pn_of (monsterPlaceState3 -> monster_L2_DoorA)
+collectedPlaceStateOfcollectedPlace1:pn_of (collectedPlaceState1 -> KeyA_collected)
+:pn_of (heroPlaceState7 -> hero_L2_Trap)
+:pn_of (heroPlaceState3 -> hero_L2_DoorA)
+:pn_of (monsterPlaceState4 -> monster_L2_Goal)
+:pn_of (heroPlaceState5 -> hero_L2_Corridor)
+collectedPlaceStateOfcollectedPlace0:pn_of (collectedPlaceState0 -> Obj1_collected)
+itemPlaceStateOfitemPlace1:pn_of (itemPlaceState1 -> KeyA0)
+:pn_of (livesPlaceState -> hero_lives0)
+:pn_of (monsterPlaceState -> monster_L1_Goal)
+:pn_of (heroPlaceState8 -> hero_L2_Start)
+collectedPlaceStateOfcollectedPlace:pn_of (collectedPlaceState -> KeyB_collected)
+:pn_of (heroPlaceState4 -> hero_L2_Goal)
+:pn_of (monsterPlaceState1 -> monster_L1_Start)
+:pn_of (livesPlaceState0 -> monster_lives0)
+:pn_of (monsterPlaceState2 -> monster_L1_Corridor)
+itemPlaceStateOfitemPlace0:pn_of (itemPlaceState0 -> Obj10)
+:pn_of (heroPlaceState6 -> hero_L1_Trap)
+:pn_of (monsterPlaceState8 -> monster_L2_Start)
+:pn_of (heroPlaceState2 -> hero_L1_Corridor)
+:pn_of (monsterPlaceState0 -> monster_L1_DoorA)
+:pn_of (heroPlaceState -> hero_L1_Goal)
+:pn_of (monsterPlaceState7 -> monster_L2_Trap)
+itemGLink:generic_link (KeyB -> KeyB0)
+:generic_link (L2_Corridor -> monster_L2_Corridor)
+itemCollectedGLink:generic_link (KeyB -> KeyB_collected)
+:generic_link (monster -> monster_lives0)
+itemCollectedGLink0:generic_link (Obj1 -> Obj1_collected)
+:generic_link (L1_Corridor -> monster_L1_Corridor)
+:generic_link (L2_Goal -> hero_L2_Goal)
+:generic_link (L1_Goal -> monster_L1_Goal)
+:generic_link (L2_DoorA -> monster_L2_DoorA)
+:generic_link (L2_Goal -> monster_L2_Goal)
+:generic_link (L1_Start -> monster_L1_Start)
+:generic_link (L2_Corridor -> hero_L2_Corridor)
+itemCollectedGLink1:generic_link (KeyA -> KeyA_collected)
+itemGLink1:generic_link (KeyA -> KeyA0)
+:generic_link (L2_DoorA -> hero_L2_DoorA)
+:generic_link (L2_Trap -> monster_L2_Trap)
+:generic_link (L1_Goal -> hero_L1_Goal)
+itemGLink0:generic_link (Obj1 -> Obj10)
+:generic_link (L1_Trap -> hero_L1_Trap)
+:generic_link (L2_Trap -> hero_L2_Trap)
+:generic_link (L1_DoorA -> monster_L1_DoorA)
+:generic_link (L2_Start -> monster_L2_Start)
+:generic_link (L2_Start -> hero_L2_Start)
+:generic_link (L1_DoorA -> hero_L1_DoorA)
+:generic_link (L1_Corridor -> hero_L1_Corridor)
+:generic_link (L1_Trap -> monster_L1_Trap)
+:generic_link (hero -> hero_lives0)
+:generic_link (L1_Start -> hero_L1_Start)
+worldStateBelongsTo1:worldStateBelongsTo (worldState -> world)
+isOn_keyA:isOn (KeyA -> L1_Corridor)
+isOn_obj1:isOn (Obj1 -> L1_Goal)
+isOn_keyB:isOn (KeyB -> L2_Goal)
+adj_l1_corr_da:adjacentTo (L1_Corridor -> L1_DoorA) {
+    direction = "E";
+}
+adj_l2_goal_db:adjacentTo (L2_Goal -> L2_Corridor) {
+    direction = "S";
+}
+adj_l1_trap_corr:adjacentTo (L1_Trap -> L1_Corridor) {
+    direction = "N";
+}
+adj_l1_db_goal:adjacentTo (L1_DoorA -> L1_Goal) {
+    direction = "E";
+}
+adj_l2_da_corr:adjacentTo (L2_DoorA -> L2_Corridor) {
+    direction = "W";
+}
+adj_l1_corr_trap:adjacentTo (L1_Corridor -> L1_Trap) {
+    direction = "S";
+}
+adj_l2_db_goal:adjacentTo (L2_Corridor -> L2_Goal) {
+    direction = "E";
+}
+adj_l1_start_corr:adjacentTo (L1_Start -> L1_Corridor) {
+    direction = "E";
+}
+adj_l2_corr_start:adjacentTo (L2_Corridor -> L2_Start) {
+    direction = "O";
+}
+adj_l2_start_corr:adjacentTo (L2_Start -> L2_Corridor) {
+    direction = "S";
+}
+adj_l2_corr_da:adjacentTo (L2_Corridor -> L2_DoorA) {
+    direction = "O";
+}
+adj_l1_corr_start:adjacentTo (L1_Corridor -> L1_Start) {
+    direction = "W";
+}
+adj_l2_trap_corr:adjacentTo (L2_Trap -> L2_Corridor) {
+    direction = "N";
+}
+adj_l1_goal_db:adjacentTo (L1_Goal -> L1_DoorA) {
+    direction = "W";
+}
+adj_l1_da_corr:adjacentTo (L1_DoorA -> L1_Corridor) {
+    direction = "W";
+}
+adj_l2_corr_trap:adjacentTo (L2_Corridor -> L2_Trap) {
+    direction = "E";
+}
+doorA_has_keyA:hasA (L1_DoorA -> KeyA)
+doorB_has_keyB:hasA (L2_DoorA -> KeyB)
+hasLevel_w_l1:hasLevel (world -> level1)
+hasLevel_w_l2:hasLevel (world -> level2)
+prodArc2:arc (hero_L1_DoorA_to_hero_L1_Goal_and_collect_item -> Obj1_collected)
+fromArc8:arc (monster_L2_Corridor -> monster_L2_Corridor_to_monster_L2_Trap)
+toArc17:arc (hero_L2_Start_to_hero_L2_Corridor -> hero_L2_Corridor)
+fromArc1:arc (monster_L1_Start -> monster_L1_Start_to_monster_L1_Corridor)
+fromArc3:arc (monster_L1_DoorA -> monster_L1_DoorA_to_monster_L1_Corridor)
+toArc1:arc (monster_L1_Start_to_monster_L1_Corridor -> monster_L1_Corridor)
+prodArc3:arc (hero_L2_Corridor_to_hero_L2_Goal_and_collect_item -> KeyB_collected)
+toArc25:arc (hero_L1_Corridor_to_hero_L1_DoorA -> hero_L1_DoorA)
+toArc0:arc (hero_L1_Corridor_to_hero_L1_Start -> hero_L1_Start)
+prodArc1:arc (hero_L1_Start_to_hero_L1_Corridor_and_collect_item -> KeyA_collected)
+fromArc25:arc (hero_L1_Corridor -> hero_L1_Corridor_to_hero_L1_DoorA)
+fromArcCollect2:arc (hero_L1_DoorA -> hero_L1_DoorA_to_hero_L1_Goal_and_collect_item)
+fromArc22:arc (monster_L2_Corridor -> monster_L2_Corridor_to_monster_L2_Goal)
+fromArcCollect:arc (hero_L1_Trap -> hero_L1_Trap_to_hero_L1_Corridor_and_collect_item)
+toArc12:arc (hero_L1_Corridor_to_hero_L1_Trap -> hero_L1_Trap)
+fromArc12:arc (hero_L1_Corridor -> hero_L1_Corridor_to_hero_L1_Trap)
+fromArc27:arc (monster_L1_Corridor -> monster_L1_Corridor_to_monster_L1_DoorA)
+fromArc28:arc (monster_L1_Goal -> monster_L1_Goal_to_monster_L1_DoorA)
+toArc8:arc (monster_L2_Corridor_to_monster_L2_Trap -> monster_L2_Trap)
+fromArc13:arc (monster_L2_Start -> monster_L2_Start_to_monster_L2_Corridor)
+toArc3:arc (monster_L1_DoorA_to_monster_L1_Corridor -> monster_L1_Corridor)
+toArc16:arc (monster_L2_Goal_to_monster_L2_Corridor -> monster_L2_Corridor)
+fromArc7:arc (hero_L2_Corridor -> hero_L2_Corridor_to_hero_L2_Trap)
+toArc23:arc (hero_L2_Corridor_to_hero_L2_Start -> hero_L2_Start)
+fromArc20:arc (hero_L2_Goal -> hero_L2_Goal_to_hero_L2_Corridor)
+toArc26:arc (hero_L1_Goal_to_hero_L1_DoorA -> hero_L1_DoorA)
+toArc7:arc (hero_L2_Corridor_to_hero_L2_Trap -> hero_L2_Trap)
+consArc1:arc (KeyA0 -> hero_L1_Start_to_hero_L1_Corridor_and_collect_item)
+toArc5:arc (hero_L1_Trap_to_hero_L1_Corridor -> hero_L1_Corridor)
+toArc19:arc (hero_L2_Trap_to_hero_L2_Corridor -> hero_L2_Corridor)
+fromArc23:arc (hero_L2_Corridor -> hero_L2_Corridor_to_hero_L2_Start)
+toArc15:arc (monster_L2_Trap_to_monster_L2_Corridor -> monster_L2_Corridor)
+fromArc:arc (monster_L1_Corridor -> monster_L1_Corridor_to_monster_L1_Start)
+fromArcCollect0:arc (hero_L1_DoorA -> hero_L1_DoorA_to_hero_L1_Corridor_and_collect_item)
+toArcCollect3:arc (hero_L2_Corridor_to_hero_L2_Goal_and_collect_item -> hero_L2_Goal)
+fromArc18:arc (hero_L2_DoorA -> hero_L2_DoorA_to_hero_L2_Corridor)
+fromArc4:arc (hero_L1_Start -> hero_L1_Start_to_hero_L1_Corridor)
+toArc18:arc (hero_L2_DoorA_to_hero_L2_Corridor -> hero_L2_Corridor)
+toArc11:arc (monster_L1_Corridor_to_monster_L1_Trap -> monster_L1_Trap)
+toArc30:arc (monster_L2_Corridor_to_monster_L2_DoorA -> monster_L2_DoorA)
+fromArc15:arc (monster_L2_Trap -> monster_L2_Trap_to_monster_L2_Corridor)
+consArc0:arc (KeyA0 -> hero_L1_DoorA_to_hero_L1_Corridor_and_collect_item)
+fromArc21:arc (hero_L2_Corridor -> hero_L2_Corridor_to_hero_L2_Goal)
+toArcCollect0:arc (hero_L1_DoorA_to_hero_L1_Corridor_and_collect_item -> hero_L1_Corridor)
+toArcCollect1:arc (hero_L1_Start_to_hero_L1_Corridor_and_collect_item -> hero_L1_Corridor)
+fromArc9:arc (hero_L1_DoorA -> hero_L1_DoorA_to_hero_L1_Goal)
+prodArc0:arc (hero_L1_DoorA_to_hero_L1_Corridor_and_collect_item -> KeyA_collected)
+fromArc14:arc (monster_L2_DoorA -> monster_L2_DoorA_to_monster_L2_Corridor)
+fromArc2:arc (monster_L1_Trap -> monster_L1_Trap_to_monster_L1_Corridor)
+toArcCollect2:arc (hero_L1_DoorA_to_hero_L1_Goal_and_collect_item -> hero_L1_Goal)
+toArc:arc (monster_L1_Corridor_to_monster_L1_Start -> monster_L1_Start)
+toArc2:arc (monster_L1_Trap_to_monster_L1_Corridor -> monster_L1_Corridor)
+prodArc:arc (hero_L1_Trap_to_hero_L1_Corridor_and_collect_item -> KeyA_collected)
+toArcCollect:arc (hero_L1_Trap_to_hero_L1_Corridor_and_collect_item -> hero_L1_Corridor)
+toArc9:arc (hero_L1_DoorA_to_hero_L1_Goal -> hero_L1_Goal)
+fromArc6:arc (hero_L1_DoorA -> hero_L1_DoorA_to_hero_L1_Corridor)
+consArc2:arc (Obj10 -> hero_L1_DoorA_to_hero_L1_Goal_and_collect_item)
+fromArc11:arc (monster_L1_Corridor -> monster_L1_Corridor_to_monster_L1_Trap)
+consArc:arc (KeyA0 -> hero_L1_Trap_to_hero_L1_Corridor_and_collect_item)
+toArc24:arc (monster_L2_Corridor_to_monster_L2_Start -> monster_L2_Start)
+fromArcCollect3:arc (hero_L2_Corridor -> hero_L2_Corridor_to_hero_L2_Goal_and_collect_item)
+toArc6:arc (hero_L1_DoorA_to_hero_L1_Corridor -> hero_L1_Corridor)
+fromArcCollect1:arc (hero_L1_Start -> hero_L1_Start_to_hero_L1_Corridor_and_collect_item)
+fromArc5:arc (hero_L1_Trap -> hero_L1_Trap_to_hero_L1_Corridor)
+fromArc0:arc (hero_L1_Corridor -> hero_L1_Corridor_to_hero_L1_Start)
+toArc28:arc (monster_L1_Goal_to_monster_L1_DoorA -> monster_L1_DoorA)
+toArc29:arc (hero_L2_Corridor_to_hero_L2_DoorA -> hero_L2_DoorA)
+toArc20:arc (hero_L2_Goal_to_hero_L2_Corridor -> hero_L2_Corridor)
+fromArc29:arc (hero_L2_Corridor -> hero_L2_Corridor_to_hero_L2_DoorA)
+toArc27:arc (monster_L1_Corridor_to_monster_L1_DoorA -> monster_L1_DoorA)
+consArc3:arc (KeyB0 -> hero_L2_Corridor_to_hero_L2_Goal_and_collect_item)
+toArc13:arc (monster_L2_Start_to_monster_L2_Corridor -> monster_L2_Corridor)
+fromArc26:arc (hero_L1_Goal -> hero_L1_Goal_to_hero_L1_DoorA)
+toArc10:arc (monster_L1_DoorA_to_monster_L1_Goal -> monster_L1_Goal)
+toArc14:arc (monster_L2_DoorA_to_monster_L2_Corridor -> monster_L2_Corridor)
+toArc22:arc (monster_L2_Corridor_to_monster_L2_Goal -> monster_L2_Goal)
+fromArc30:arc (monster_L2_Corridor -> monster_L2_Corridor_to_monster_L2_DoorA)
+fromArc10:arc (monster_L1_DoorA -> monster_L1_DoorA_to_monster_L1_Goal)
+toArc4:arc (hero_L1_Start_to_hero_L1_Corridor -> hero_L1_Corridor)
+fromArc16:arc (monster_L2_Goal -> monster_L2_Goal_to_monster_L2_Corridor)
+fromArc24:arc (monster_L2_Corridor -> monster_L2_Corridor_to_monster_L2_Start)
+fromArc19:arc (hero_L2_Trap -> hero_L2_Trap_to_hero_L2_Corridor)
+fromArc17:arc (hero_L2_Start -> hero_L2_Start_to_hero_L2_Corridor)
+toArc21:arc (hero_L2_Corridor_to_hero_L2_Goal -> hero_L2_Goal)
+heroStateBelongsTo:creatureStateBelongsTo (heroState -> hero)
+monsterStateBelongsTo:creatureStateBelongsTo (monsterState -> monster)
+inhArc0:inh_arc (KeyA0 -> hero_L1_DoorA_to_hero_L1_Corridor)
+inhArc1:inh_arc (KeyA0 -> hero_L1_Start_to_hero_L1_Corridor)
+inhArc3:inh_arc (KeyB0 -> hero_L2_Corridor_to_hero_L2_Goal)
+inhArc2:inh_arc (Obj10 -> hero_L1_DoorA_to_hero_L1_Goal)
+inhArc:inh_arc (KeyA0 -> hero_L1_Trap_to_hero_L1_Corridor)
+monster_on:locatedOn (monster -> L1_Goal)
+hero_on:locatedOn (hero -> L1_Start)

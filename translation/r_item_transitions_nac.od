@@ -1,0 +1,14 @@
+toTile:RAM_Tile
+item:RAM_Item
+itemIsOnToTile:RAM_isOn(item -> toTile)
+
+placeFrom:RAM_PNPlace
+
+placeTo:RAM_PNPlace
+toTileGLink:RAM_generic_link(toTile -> placeTo)
+
+transitionCollect:RAM_PNTransition{
+    condition = `get_name(this).endswith("_and_collect_item")`;
+}
+fromArcCollect:RAM_arc(placeFrom -> transitionCollect)
+toArcCollect:RAM_arc(transitionCollect -> placeTo)

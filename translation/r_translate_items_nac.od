@@ -1,0 +1,3 @@
+item:RAM_Item
+itemPlace:RAM_PNPlace
+itemGLink:RAM_generic_link(item -> itemPlace)

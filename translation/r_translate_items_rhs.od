@@ -1,0 +1,16 @@
+item:RAM_Item
+
+itemPlace:RAM_PNPlace{name=`get_name(matched("item"))`;}
+collectedPlace:RAM_PNPlace{name=`get_name(matched("item")) + "_collected"`;}
+itemGLink:RAM_generic_link(item -> itemPlace)
+itemCollectedGLink:RAM_generic_link(item -> collectedPlace)
+
+itemPlaceState:RAM_PNPlaceState {
+    RAM_numTokens = `1`;
+}
+itemPlaceStateOfitemPlace:RAM_pn_of(itemPlaceState->itemPlace)
+
+collectedPlaceState:RAM_PNPlaceState {
+    RAM_numTokens = `0`;
+}
+collectedPlaceStateOfcollectedPlace:RAM_pn_of(collectedPlaceState->collectedPlace)
