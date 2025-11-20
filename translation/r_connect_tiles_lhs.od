@@ -1,0 +1,11 @@
+fromTile:RAM_Tile
+toTile:RAM_Tile
+adjacency:RAM_adjacentTo(fromTile -> toTile)
+
+placeFrom:RAM_PNPlace
+fromTileGLink:RAM_generic_link(fromTile -> placeFrom)
+
+placeTo:RAM_PNPlace {
+    condition = `get_name(this)[0] == get_name(matched("placeFrom"))[0]`;
+}
+toTileGLink:RAM_generic_link(toTile -> placeTo)

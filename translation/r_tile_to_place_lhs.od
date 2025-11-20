@@ -1,0 +1,3 @@
+tile:RAM_Tile {
+    condition = `get_type_name(this) != "Obstacle"`;
+}

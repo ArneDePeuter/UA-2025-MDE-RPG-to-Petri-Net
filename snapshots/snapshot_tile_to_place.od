@@ -1,0 +1,239 @@
+
+clock:Clock {
+    time = 0;
+}
+monster:Monster {
+    lives = 1;
+}
+monsterState:CreatureState {
+    moved = False;
+}
+heroState:CreatureState {
+    moved = False;
+}
+L1_Trap:Trap
+L2_Trap:Trap
+L1_Goal:StandardTile
+L1_Start:StandardTile
+L1_Corridor:StandardTile
+L2_Goal:StandardTile
+L2_Corridor:StandardTile
+L2_Start:StandardTile
+world:World
+monsterPlaceState7:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState0:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState8:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState5:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState4:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState6:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState3:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState0:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState1:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState4:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState8:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState2:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState2:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState7:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState5:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState6:PNPlaceState {
+    numTokens = 0;
+}
+monsterPlaceState1:PNPlaceState {
+    numTokens = 0;
+}
+heroPlaceState3:PNPlaceState {
+    numTokens = 0;
+}
+L1_DoorA:Door
+L2_DoorA:Door
+L2_Rock:Obstacle
+L1_Rock:Obstacle
+level2:Level {
+    name = "Advanced";
+}
+level1:Level {
+    name = "Tutorial";
+}
+hero:Hero {
+    lives = 3;
+}
+KeyA:Key
+KeyB:Key
+hero_L2_Start:PNPlace
+monster_L2_DoorA:PNPlace
+monster_L2_Goal:PNPlace
+monster_L1_Trap:PNPlace
+hero_L1_Corridor:PNPlace
+hero_L2_Corridor:PNPlace
+hero_L1_Trap:PNPlace
+hero_L2_Goal:PNPlace
+hero_L2_Trap:PNPlace
+monster_L1_Corridor:PNPlace
+monster_L2_Start:PNPlace
+monster_L2_Corridor:PNPlace
+monster_L1_DoorA:PNPlace
+monster_L1_Goal:PNPlace
+hero_L2_DoorA:PNPlace
+hero_L1_Goal:PNPlace
+monster_L1_Start:PNPlace
+monster_L2_Trap:PNPlace
+hero_L1_DoorA:PNPlace
+hero_L1_Start:PNPlace
+Obj1:Objective {
+    points = 50;
+}
+worldState:WorldState {
+    fought = False;
+    trap_applied = False;
+    collected_points = 0;
+}
+:pn_of (heroPlaceState3 -> hero_L2_DoorA)
+:pn_of (monsterPlaceState1 -> monster_L1_Start)
+:pn_of (monsterPlaceState3 -> monster_L2_DoorA)
+:pn_of (heroPlaceState0 -> hero_L1_DoorA)
+:pn_of (monsterPlaceState4 -> monster_L2_Goal)
+:pn_of (monsterPlaceState6 -> monster_L1_Trap)
+:pn_of (monsterPlaceState2 -> monster_L1_Corridor)
+:pn_of (heroPlaceState7 -> hero_L2_Trap)
+:pn_of (heroPlaceState1 -> hero_L1_Start)
+:pn_of (heroPlaceState2 -> hero_L1_Corridor)
+:pn_of (heroPlaceState8 -> hero_L2_Start)
+:pn_of (monsterPlaceState7 -> monster_L2_Trap)
+:pn_of (monsterPlaceState -> monster_L1_Goal)
+:pn_of (monsterPlaceState8 -> monster_L2_Start)
+:pn_of (monsterPlaceState0 -> monster_L1_DoorA)
+:pn_of (heroPlaceState -> hero_L1_Goal)
+:pn_of (heroPlaceState4 -> hero_L2_Goal)
+:pn_of (heroPlaceState5 -> hero_L2_Corridor)
+:pn_of (monsterPlaceState5 -> monster_L2_Corridor)
+:pn_of (heroPlaceState6 -> hero_L1_Trap)
+worldStateBelongsTo1:worldStateBelongsTo (worldState -> world)
+monsterStateBelongsTo:creatureStateBelongsTo (monsterState -> monster)
+heroStateBelongsTo:creatureStateBelongsTo (heroState -> hero)
+hero_on:locatedOn (hero -> L1_Start)
+monster_on:locatedOn (monster -> L1_Goal)
+isOn_keyA:isOn (KeyA -> L1_Corridor)
+isOn_keyB:isOn (KeyB -> L2_Goal)
+isOn_obj1:isOn (Obj1 -> L1_Goal)
+conn_l1_da_db:isConnectedTo (L1_DoorA -> L2_DoorA)
+conn_l1_db_da:isConnectedTo (L2_DoorA -> L1_DoorA)
+doorB_has_keyB:hasA (L2_DoorA -> KeyB)
+doorA_has_keyA:hasA (L1_DoorA -> KeyA)
+:generic_link (L2_Goal -> hero_L2_Goal)
+:generic_link (L1_Start -> hero_L1_Start)
+:generic_link (L2_Start -> hero_L2_Start)
+:generic_link (L1_Trap -> monster_L1_Trap)
+:generic_link (L1_Start -> monster_L1_Start)
+:generic_link (L2_DoorA -> hero_L2_DoorA)
+:generic_link (L2_Start -> monster_L2_Start)
+:generic_link (L2_Corridor -> monster_L2_Corridor)
+:generic_link (L1_Corridor -> monster_L1_Corridor)
+:generic_link (L1_DoorA -> hero_L1_DoorA)
+:generic_link (L1_Trap -> hero_L1_Trap)
+:generic_link (L2_Trap -> hero_L2_Trap)
+:generic_link (L2_Corridor -> hero_L2_Corridor)
+:generic_link (L2_Goal -> monster_L2_Goal)
+:generic_link (L1_Corridor -> hero_L1_Corridor)
+:generic_link (L1_Goal -> hero_L1_Goal)
+:generic_link (L2_DoorA -> monster_L2_DoorA)
+:generic_link (L1_DoorA -> monster_L1_DoorA)
+:generic_link (L1_Goal -> monster_L1_Goal)
+:generic_link (L2_Trap -> monster_L2_Trap)
+hasTile_l2_rock:hasTile (level2 -> L2_Rock)
+hasTile_l2_da:hasTile (level2 -> L2_DoorA)
+hasTile_l1_rock:hasTile (level1 -> L1_Rock)
+hasTile_l1_da:hasTile (level1 -> L1_DoorA)
+hasTile_l1_start:hasTile (level1 -> L1_Start)
+hasTile_l1_trap:hasTile (level1 -> L1_Trap)
+hasTile_l2_corr:hasTile (level2 -> L2_Corridor)
+hasTile_l2_start:hasTile (level2 -> L2_Start)
+hasTile_l1_corr:hasTile (level1 -> L1_Corridor)
+hasTile_l2_goal:hasTile (level2 -> L2_Goal)
+hasTile_l1_goal:hasTile (level1 -> L1_Goal)
+hasTile_l2_trap:hasTile (level2 -> L2_Trap)
+adj_l1_trap_corr:adjacentTo (L1_Trap -> L1_Corridor) {
+    direction = "N";
+}
+adj_l2_corr_start:adjacentTo (L2_Corridor -> L2_Start) {
+    direction = "O";
+}
+adj_l2_start_corr:adjacentTo (L2_Start -> L2_Corridor) {
+    direction = "S";
+}
+adj_l2_corr_trap:adjacentTo (L2_Corridor -> L2_Trap) {
+    direction = "E";
+}
+adj_l1_corr_da:adjacentTo (L1_Corridor -> L1_DoorA) {
+    direction = "E";
+}
+adj_l2_corr_da:adjacentTo (L2_Corridor -> L2_DoorA) {
+    direction = "O";
+}
+adj_l1_corr_trap:adjacentTo (L1_Corridor -> L1_Trap) {
+    direction = "S";
+}
+adj_l2_goal_db:adjacentTo (L2_Goal -> L2_Corridor) {
+    direction = "S";
+}
+adj_l1_goal_db:adjacentTo (L1_Goal -> L1_DoorA) {
+    direction = "W";
+}
+adj_l2_db_goal:adjacentTo (L2_Corridor -> L2_Goal) {
+    direction = "E";
+}
+adj_l2_da_corr:adjacentTo (L2_DoorA -> L2_Corridor) {
+    direction = "W";
+}
+adj_l1_da_corr:adjacentTo (L1_DoorA -> L1_Corridor) {
+    direction = "W";
+}
+adj_l2_trap_corr:adjacentTo (L2_Trap -> L2_Corridor) {
+    direction = "N";
+}
+adj_l1_corr_start:adjacentTo (L1_Corridor -> L1_Start) {
+    direction = "W";
+}
+adj_l1_db_goal:adjacentTo (L1_DoorA -> L1_Goal) {
+    direction = "E";
+}
+adj_l1_start_corr:adjacentTo (L1_Start -> L1_Corridor) {
+    direction = "E";
+}
+hasLevel_w_l1:hasLevel (world -> level1)
+hasLevel_w_l2:hasLevel (world -> level2)

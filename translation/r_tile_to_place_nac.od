@@ -1,0 +1,11 @@
+tile:RAM_Tile
+
+heroPlace:RAM_PNPlace
+heroPlaceState:RAM_PNPlaceState
+:RAM_pn_of(heroPlaceState->heroPlace)
+monsterPlace:RAM_PNPlace
+monsterPlaceState:RAM_PNPlaceState
+:RAM_pn_of(monsterPlaceState->monsterPlace)
+
+:RAM_generic_link(tile -> heroPlace)
+:RAM_generic_link(tile -> monsterPlace)

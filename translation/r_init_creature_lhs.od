@@ -1,0 +1,12 @@
+creature:RAM_Creature
+tile:RAM_Tile
+creatureLocatedOnTile:RAM_locatedOn(creature -> tile)
+
+tilePlace:RAM_PNPlace {
+    condition = `get_name(this).startswith(get_type_name(matched("creature")).lower())`;
+}
+tileGLink:RAM_generic_link(tile -> tilePlace)
+tilePlaceState:RAM_PNPlaceState {
+    RAM_numTokens = `True`;
+}
+tilePlaceStateOfTilePlace:RAM_pn_of(tilePlaceState->tilePlace)

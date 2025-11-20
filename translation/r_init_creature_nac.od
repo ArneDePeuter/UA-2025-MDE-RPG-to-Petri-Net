@@ -1,0 +1,15 @@
+creature:RAM_Creature
+tile:RAM_Tile
+creatureLocatedOnTile:RAM_locatedOn(creature -> tile)
+
+tilePlace:RAM_PNPlace
+tileGLink:RAM_generic_link(tile -> tilePlace)
+tilePlaceState:RAM_PNPlaceState {
+    RAM_numTokens = `1`;
+}
+tilePlaceStateOfTilePlace:RAM_pn_of(tilePlaceState->tilePlace)
+
+livesPlace:RAM_PNPlace{name=`f"{get_name(matched('creature'))}_lives"`;}
+livesPlaceState:RAM_PNPlaceState{RAM_numTokens = `get_slot_value(matched("creature"), "lives")`;}
+:RAM_pn_of(livesPlaceState->livesPlace)
+:RAM_generic_link(creature -> livesPlace)

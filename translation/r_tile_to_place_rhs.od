@@ -1,0 +1,11 @@
+tile:RAM_Tile
+
+heroPlace:RAM_PNPlace{name=`f"hero_{get_name(matched('tile'))}"`;}
+heroPlaceState:RAM_PNPlaceState{RAM_numTokens = `0`;}
+:RAM_pn_of(heroPlaceState->heroPlace)
+monsterPlace:RAM_PNPlace{name=`f"monster_{get_name(matched('tile'))}"`;}
+monsterPlaceState:RAM_PNPlaceState{RAM_numTokens = `0`;}
+:RAM_pn_of(monsterPlaceState->monsterPlace)
+
+:RAM_generic_link(tile -> heroPlace)
+:RAM_generic_link(tile -> monsterPlace)

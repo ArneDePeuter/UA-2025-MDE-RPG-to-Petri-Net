@@ -1,0 +1,15 @@
+fromTile:RAM_Tile
+toTile:RAM_Tile
+adjacency:RAM_adjacentTo(fromTile -> toTile)
+
+placeFrom:RAM_PNPlace
+fromTileGLink:RAM_generic_link(fromTile -> placeFrom)
+
+placeTo:RAM_PNPlace
+toTileGLink:RAM_generic_link(toTile -> placeTo)
+
+transition:RAM_PNTransition{
+    name = `get_name(matched("placeFrom")) + "_to_" + get_name(matched("placeTo"))`;
+}
+fromArc:RAM_arc(placeFrom -> transition)
+toArc:RAM_arc(transition -> placeTo)

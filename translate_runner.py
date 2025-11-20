@@ -22,7 +22,9 @@ print("Ramifying")
 ramified_merged_mm = ramify(state, merged_mm)
 
 rule_names = [
-    # TODO: this is where your rules go
+    "tile_to_place",
+    "connect_tiles",
+    "init_creature"
 ]
 
 print("Loading rules")
