@@ -13,7 +13,7 @@ toPlace:RAM_PNPlace
 fromDoorGLink:RAM_generic_link(fromDoor -> fromPlace)
 toDoorGLink:RAM_generic_link(toDoor -> toPlace)
 
-takeDoor:RAM_PNTransition{name=`"take_door"`;}
+takeDoor:RAM_PNTransition{name=`"hero_take_door"`;}
 fromTakeDoorArc:RAM_arc(fromPlace -> takeDoor)
 toTakeDoorArc:RAM_arc(takeDoor -> toPlace)
 inhArc:RAM_inh_arc(keyPlace -> takeDoor)

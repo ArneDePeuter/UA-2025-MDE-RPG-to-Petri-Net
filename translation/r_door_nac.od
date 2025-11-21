@@ -20,7 +20,7 @@ fromDoorGLink:RAM_generic_link(fromDoor -> fromPlace)
 toDoorGLink:RAM_generic_link(toDoor -> toPlace)
 
 takeDoor:RAM_PNTransition{
-    condition=`get_name(this).startswith("take_door")`;
+    condition=`get_name(this).startswith("hero_take_door")`;
 }
 fromTakeDoorArc:RAM_arc(fromPlace -> takeDoor)
 toTakeDoorArc:RAM_arc(takeDoor -> toPlace)

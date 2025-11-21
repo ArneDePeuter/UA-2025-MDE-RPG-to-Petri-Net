@@ -27,13 +27,13 @@ rule_names = [
     "init_creature",
     "translate_items",
     "item_transitions",
+    "door",
     "init_herocanmove",
     "link_herocanmove",
     "init_level",
     "link_put_level",
     "link_take_level",
     "trap",
-    "door",
     "continue",
     "continue_arcs"
 ]
