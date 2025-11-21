@@ -1,0 +1,13 @@
+tile:RAM_Trap
+
+heroTransition:RAM_PNTransition{
+    condition = `get_name(this).startswith("hero")`;
+}
+
+placeTo:RAM_PNPlace
+toTileGLink:RAM_generic_link(tile -> placeTo)
+toArc:RAM_arc(heroTransition -> placeTo)
+
+heroLivesPlace:RAM_PNPlace{
+    condition=`get_name(this).startswith("hero_lives")`;
+}

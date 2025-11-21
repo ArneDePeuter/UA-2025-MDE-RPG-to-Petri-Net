@@ -1,0 +1,11 @@
+tile:RAM_Trap
+
+heroTransition:RAM_PNTransition
+
+placeTo:RAM_PNPlace
+toTileGLink:RAM_generic_link(tile -> placeTo)
+toArc:RAM_arc(heroTransition -> placeTo)
+
+heroLivesPlace:RAM_PNPlace
+
+arc:RAM_arc(heroLivesPlace -> heroTransition)
