@@ -1,0 +1,3 @@
+level:RAM_Level
+levelPlace:RAM_PNPlace
+levelGLink:RAM_generic_link(level -> levelPlace)

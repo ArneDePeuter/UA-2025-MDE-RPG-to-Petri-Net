@@ -1,0 +1,9 @@
+monsterTransition:RAM_PNTransition{
+    condition = `get_name(this).startswith("monster")`;
+}
+
+canMovePlace:RAM_PNPlace{
+    condition =`get_name(this) == "hero_can_move"`;
+}
+
+putArc:RAM_arc(monsterTransition -> canMovePlace)

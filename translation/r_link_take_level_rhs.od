@@ -1,0 +1,19 @@
+level:RAM_Level
+levelPlace:RAM_PNPlace
+levelGLink:RAM_generic_link(level -> levelPlace)
+
+tile:RAM_Tile
+levelHasTile:RAM_hasTile(level -> tile)
+
+monsterTransition:RAM_PNTransition{
+    condition = `get_name(this).startswith("monster")`;
+}
+
+placeFrom:RAM_PNPlace
+toTileGLink:RAM_generic_link(tile -> placeFrom)
+arc:RAM_arc(placeFrom -> monsterTransition)
+
+canMovePlace:RAM_PNPlace
+
+takeArc:RAM_arc(levelPlace -> monsterTransition)
+putArc:RAM_arc(monsterTransition -> canMovePlace)

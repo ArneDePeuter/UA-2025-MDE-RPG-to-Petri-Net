@@ -1,0 +1,6 @@
+level:RAM_Level
+
+levelPlace:RAM_PNPlace{name=`get_name(matched("level"))`;}
+levelPlaceState:RAM_PNPlaceState{RAM_numTokens = `0`;}
+levelPlaceStateOflevelPlace:RAM_pn_of(levelPlaceState->levelPlace)
+levelGLink:RAM_generic_link(level -> levelPlace)

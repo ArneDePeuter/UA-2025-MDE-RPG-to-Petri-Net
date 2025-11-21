@@ -1,0 +1,14 @@
+level:RAM_Level
+levelPlace:RAM_PNPlace
+levelGLink:RAM_generic_link(level -> levelPlace)
+
+tile:RAM_Tile
+levelHasTile:RAM_hasTile(level -> tile)
+
+heroTransition:RAM_PNTransition{
+    condition = `get_name(this).startswith("hero")`;
+}
+
+placeTo:RAM_PNPlace
+toTileGLink:RAM_generic_link(tile -> placeTo)
+toArc:RAM_arc(heroTransition -> placeTo)
