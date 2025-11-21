@@ -1,0 +1,13 @@
+level:RAM_Level
+levelPlace:RAM_PNPlace
+levelGLink:RAM_generic_link(level -> levelPlace)
+
+continue:RAM_PNTransition
+continueGLink:RAM_generic_link(levelPlace -> continue)
+
+tile:RAM_Tile
+levelHasTile:RAM_hasTile(level -> tile)
+monsterPlace:RAM_PNPlace
+tileGLink:RAM_generic_link(tile -> monsterPlace)
+
+inhArc:RAM_inh_arc(monsterPlace -> continue)

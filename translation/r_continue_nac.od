@@ -1,0 +1,9 @@
+level:RAM_Level
+levelPlace:RAM_PNPlace
+levelGLink:RAM_generic_link(level -> levelPlace)
+
+continue:RAM_PNTransition{
+    condition=`get_name(this).startswith("continue")`;
+}
+continueGLink:RAM_generic_link(levelPlace -> continue)
+
