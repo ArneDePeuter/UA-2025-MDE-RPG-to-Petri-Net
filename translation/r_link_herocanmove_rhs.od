@@ -1,0 +1,3 @@
+canMovePlace:RAM_PNPlace
+heroTransition:RAM_PNTransition
+arc:RAM_arc(canMovePlace -> heroTransition)

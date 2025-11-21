@@ -1,0 +1,8 @@
+hero:RAM_Hero
+heroState:RAM_CreatureState
+heroStateBelongsToHero:RAM_creatureStateBelongsTo(heroState -> hero)
+
+canMovePlace:RAM_PNPlace{name=`"hero_can_move"`;}
+canMovePlaceState:RAM_PNPlaceState{RAM_numTokens = `1`;}
+canMovePlaceStateOfcanMovePlace:RAM_pn_of(canMovePlaceState->canMovePlace)
+heroCanMoveGLink:RAM_generic_link(heroState -> canMovePlace)

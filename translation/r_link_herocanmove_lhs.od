@@ -1,0 +1,7 @@
+canMovePlace:RAM_PNPlace{
+    condition =`get_name(this) == "hero_can_move"`;
+}
+
+heroTransition:RAM_PNTransition{
+    condition = `get_name(this).startswith("hero")`;
+}

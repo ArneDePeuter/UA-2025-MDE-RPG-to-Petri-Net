@@ -1,0 +1,3 @@
+canMovePlace:RAM_PNPlace{
+    condition =`get_name(this) == "hero_can_move"`;
+}

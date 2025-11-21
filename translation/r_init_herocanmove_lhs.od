@@ -1,0 +1,3 @@
+hero:RAM_Hero
+heroState:RAM_CreatureState
+heroStateBelongsToHero:RAM_creatureStateBelongsTo(heroState -> hero)

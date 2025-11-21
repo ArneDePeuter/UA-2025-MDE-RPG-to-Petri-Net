@@ -27,6 +27,8 @@ rule_names = [
     "init_creature",
     "translate_items",
     "item_transitions",
+    "init_herocanmove",
+    "link_herocanmove",
 ]
 
 print("Loading rules")
