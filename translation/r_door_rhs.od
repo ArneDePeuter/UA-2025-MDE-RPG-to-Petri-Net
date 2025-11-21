@@ -1,0 +1,19 @@
+fromDoor:RAM_Door
+toDoor:RAM_Door
+key:RAM_Key
+
+fromDoorHasKey:RAM_hasA( fromDoor -> key)
+fromDoorisConnectedTotoDoor:RAM_isConnectedTo(fromDoor -> toDoor)
+
+keyPlace:RAM_PNPlace
+keyGLink:RAM_generic_link(key -> keyPlace)
+
+fromPlace:RAM_PNPlace
+toPlace:RAM_PNPlace
+fromDoorGLink:RAM_generic_link(fromDoor -> fromPlace)
+toDoorGLink:RAM_generic_link(toDoor -> toPlace)
+
+takeDoor:RAM_PNTransition{name=`"take_door"`;}
+fromTakeDoorArc:RAM_arc(fromPlace -> takeDoor)
+toTakeDoorArc:RAM_arc(takeDoor -> toPlace)
+inhArc:RAM_inh_arc(keyPlace -> takeDoor)

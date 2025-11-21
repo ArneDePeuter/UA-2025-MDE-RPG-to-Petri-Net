@@ -16,7 +16,7 @@ fromArc:RAM_arc(placeFrom -> transition)
 toArc:RAM_arc(transition -> placeTo)
 
 itemPlace:RAM_PNPlace{
-    condition = `not get_name(this).endswith("_collected")`;
+    condition = `get_name(this).endswith("_notcollected")`;
 }
 collectedPlace:RAM_PNPlace{
     condition = `get_name(this).endswith("_collected")`;

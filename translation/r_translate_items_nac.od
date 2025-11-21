@@ -1,3 +1,5 @@
 item:RAM_Item
-itemPlace:RAM_PNPlace
+itemPlace:RAM_PNPlace{
+    condition=`get_name(this).endswith("_notcollected")`;
+}
 itemGLink:RAM_generic_link(item -> itemPlace)

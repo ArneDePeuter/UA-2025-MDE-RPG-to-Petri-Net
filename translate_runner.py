@@ -32,7 +32,8 @@ rule_names = [
     "init_level",
     "link_put_level",
     "link_take_level",
-    "trap"
+    "trap",
+    "door"
 ]
 
 print("Loading rules")
